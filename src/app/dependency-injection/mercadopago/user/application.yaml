@@ -1,0 +1,25 @@
+services:
+
+  Config.MongoDB:
+    class: ../../../../context/shared/infrastructure/persistance/mongo/MongoConfig
+    factory:
+      class: ../../../../context/shared/infrastructure/persistance/mongo/MongoConfigFactory
+      method: 'createConfig'
+
+  MongoClientFactory:
+    class: ../../../../context/shared/infrastructure/persistance/mongo/MongoClientFactory
+    arguments: ["@Config.MongoDB"]
+
+  MP.User.Repository:
+    class: ../../../../context/mercadopago/infrastructure/repository/MPUserRepository
+    arguments: ["@MongoClientFactory"]
+
+  UseCase.MP.User:
+    class: ../../../../context/mercadopago/application/MPUserUseCase
+    arguments: ['@MP.User.Repository']
+
+  Controller.MP.Pay:
+    class: ../../../controllers/mercadopago/user/MPPayController
+    arguments: ['@UseCase.MP.User']
+
+    

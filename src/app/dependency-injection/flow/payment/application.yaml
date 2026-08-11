@@ -1,0 +1,35 @@
+services:
+
+  Config.MongoDB:
+    class: ../../../../context/shared/infrastructure/persistance/mongo/MongoConfig
+    factory:
+      class: ../../../../context/shared/infrastructure/persistance/mongo/MongoConfigFactory
+      method: 'createConfig'
+
+  MongoClientFactory:
+    class: ../../../../context/shared/infrastructure/persistance/mongo/MongoClientFactory
+    arguments: ["@Config.MongoDB"]
+    
+  Flow.Payment.Repository:
+    class: ../../../../context/flow/infrastructure/repository/FlowPaymentRepository
+    arguments: ["@MongoClientFactory"]
+
+  UseCase.Flow.Payment:
+    class: ../../../../context/flow/application/FlowPaymentUseCase
+    arguments: ['@Flow.Payment.Repository']
+
+  Controller.Flow.Payment.Create:
+    class: ../../../controllers/flow/payment/FlowPaymentCreateController
+    arguments: ['@UseCase.Flow.Payment']
+
+  Controller.Flow.Payment.CreateEmail:
+    class: ../../../controllers/flow/payment/FlowPaymentCreateEmailController
+    arguments: ['@UseCase.Flow.Payment']
+
+  Controller.Flow.Payment.GetStatus:
+    class: ../../../controllers/flow/payment/FlowPaymentGetStatusController
+    arguments: ['@UseCase.Flow.Payment']
+
+  Controller.Flow.Payment.GetPayments:
+    class: ../../../controllers/flow/payment/FlowPaymentGetPaymentsController
+    arguments: ['@UseCase.Flow.Payment'] 

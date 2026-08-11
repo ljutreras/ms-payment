@@ -1,0 +1,69 @@
+services:
+
+  Config.MongoDB:
+    class: ../../../../context/shared/infrastructure/persistance/mongo/MongoConfig
+    factory:
+      class: ../../../../context/shared/infrastructure/persistance/mongo/MongoConfigFactory
+      method: 'createConfig'
+
+  MongoClientFactory:
+    class: ../../../../context/shared/infrastructure/persistance/mongo/MongoClientFactory
+    arguments: ["@Config.MongoDB"]
+
+  Flow.User.Repository:
+    class: ../../../../context/flow/infrastructure/repository/FlowUserRepository
+    arguments: ["@MongoClientFactory"]
+
+  UseCase.Flow.User:
+    class: ../../../../context/flow/application/FlowUserUseCase
+    arguments: ['@Flow.User.Repository']
+
+  Controller.Flow.Create.User:
+    class: ../../../controllers/flow/user/FlowCreateUserController
+    arguments: ['@UseCase.Flow.User']
+
+  Controller.Flow.List.Users:
+    class: ../../../controllers/flow/user/FlowListUsersController
+    arguments: ['@UseCase.Flow.User']
+
+  Controller.Flow.Edit.User:
+    class: ../../../controllers/flow/user/FlowEditUserController
+    arguments: ['@UseCase.Flow.User']
+
+  Controller.Flow.Get.User:
+    class: ../../../controllers/flow/user/FlowGetUserController
+    arguments: ['@UseCase.Flow.User']
+
+  Controller.Flow.Charges.User:
+    class: ../../../controllers/flow/user/FlowGetChargesUserController
+    arguments: ['@UseCase.Flow.User']
+
+  Controller.Flow.Subscriptions.User:
+    class: ../../../controllers/flow/user/FlowGetSubscriptionsUserController
+    arguments: ['@UseCase.Flow.User']
+
+  Controller.Flow.Delete.User:
+    class: ../../../controllers/flow/user/FlowDeleteUserController
+    arguments: ['@UseCase.Flow.User']
+
+  Controller.Flow.Card.Register:
+    class: ../../../controllers/flow/user/FlowCardRegisterUserController
+    arguments: ['@UseCase.Flow.User']
+
+  Controller.Flow.Delete.Card.Register:
+    class: ../../../controllers/flow/user/FlowDeleteCardRegisteredUserController
+    arguments: ['@UseCase.Flow.User']
+
+  Controller.Flow.Charge.Card:
+    class: ../../../controllers/flow/user/FlowChargeToCardUserController
+    arguments: ['@UseCase.Flow.User']
+
+  Controller.Flow.Redirect:
+    class: ../../../controllers/flow/user/FlowRedirectController
+    arguments: []
+
+  Controller.Flow.Status.Card.Register:
+    class: ../../../controllers/flow/user/FlowStatusCardRegisterUserController
+    arguments: ['@UseCase.Flow.User']
+
+    

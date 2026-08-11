@@ -1,0 +1,44 @@
+services:
+
+  Config.MongoDB:
+    class: ../../../../context/shared/infrastructure/persistance/mongo/MongoConfig
+    factory:
+      class: ../../../../context/shared/infrastructure/persistance/mongo/MongoConfigFactory
+      method: 'createConfig'
+
+  MongoClientFactory:
+    class: ../../../../context/shared/infrastructure/persistance/mongo/MongoClientFactory
+    arguments: ["@Config.MongoDB"]
+
+  Flow.Subscription.Repository:
+    class: ../../../../context/flow/infrastructure/repository/FlowSubscriptionRepository
+    arguments: ["@MongoClientFactory"]
+
+  UseCase.Flow.Subscription:
+    class: ../../../../context/flow/application/FlowSubscriptionUseCase
+    arguments: ['@Flow.Subscription.Repository']
+
+  Controller.Flow.Create.Subscription:
+    class: ../../../controllers/flow/subscription/FlowSubscriptionCreateController
+    arguments: ['@UseCase.Flow.Subscription']
+
+  Controller.Flow.Get.Subscription:
+    class: ../../../controllers/flow/subscription/FlowSubscriptionGetController
+    arguments: ['@UseCase.Flow.Subscription']
+
+  Controller.Flow.Cancel.Subscription:
+    class: ../../../controllers/flow/subscription/FlowSubscriptionCancelController
+    arguments: ['@UseCase.Flow.Subscription']
+
+  Controller.Flow.Subscription.List:
+    class: ../../../controllers/flow/subscription/FlowSubscriptionListController
+    arguments: ['@UseCase.Flow.Subscription']
+
+  Controller.Flow.Subscription.AddItem:
+    class: ../../../controllers/flow/subscription/FlowSubscriptionAddItemController
+    arguments: ['@UseCase.Flow.Subscription']
+
+  Controller.Flow.Subscription.ChangePlan:
+    class: ../../../controllers/flow/subscription/FlowSubscriptionChangePlanController
+    arguments: ['@UseCase.Flow.Subscription']
+    

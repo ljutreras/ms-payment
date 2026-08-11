@@ -1,0 +1,64 @@
+services:
+  Config.MongoDB:
+    class: ../../../../context/shared/infrastructure/persistance/mongo/MongoConfig
+    factory:
+      class: ../../../../context/shared/infrastructure/persistance/mongo/MongoConfigFactory
+      method: 'createConfig'
+
+  MongoClientFactory:
+    class: ../../../../context/shared/infrastructure/persistance/mongo/MongoClientFactory
+    arguments: ["@Config.MongoDB"]
+
+  # Subscription Item Infrastructure Classes
+  SubscriptionItemCreate:
+    class: ../../../../context/flow/infrastructure/class/subscription-item/SubscriptionItemCreate
+
+  SubscriptionItemGet:
+    class: ../../../../context/flow/infrastructure/class/subscription-item/SubscriptionItemGet
+
+  SubscriptionItemEdit:
+    class: ../../../../context/flow/infrastructure/class/subscription-item/SubscriptionItemEdit
+
+  SubscriptionItemDelete:
+    class: ../../../../context/flow/infrastructure/class/subscription-item/SubscriptionItemDelete
+
+  SubscriptionItemList:
+    class: ../../../../context/flow/infrastructure/class/subscription-item/SubscriptionItemList
+
+  # Subscription Item Repository
+  FlowSubscriptionItemRepository:
+    class: ../../../../context/flow/infrastructure/repository/FlowSubscriptionItemRepository
+    arguments:
+      - '@MongoClientFactory'
+
+  # Subscription Item Use Case
+  FlowSubscriptionItemUseCase:
+    class: ../../../../context/flow/application/FlowSubscriptionItemUseCase
+    arguments:
+      - '@FlowSubscriptionItemRepository'
+
+  # Subscription Item Controllers
+  FlowSubscriptionItemCreateController:
+    class: ../../../../app/controllers/flow/subscription-item/FlowSubscriptionItemCreateController
+    arguments:
+      - '@FlowSubscriptionItemUseCase'
+
+  FlowSubscriptionItemGetController:
+    class: ../../../../app/controllers/flow/subscription-item/FlowSubscriptionItemGetController
+    arguments:
+      - '@FlowSubscriptionItemUseCase'
+
+  FlowSubscriptionItemEditController:
+    class: ../../../../app/controllers/flow/subscription-item/FlowSubscriptionItemEditController
+    arguments:
+      - '@FlowSubscriptionItemUseCase'
+
+  FlowSubscriptionItemDeleteController:
+    class: ../../../../app/controllers/flow/subscription-item/FlowSubscriptionItemDeleteController
+    arguments:
+      - '@FlowSubscriptionItemUseCase'
+
+  FlowSubscriptionItemListController:
+    class: ../../../../app/controllers/flow/subscription-item/FlowSubscriptionItemListController
+    arguments:
+      - '@FlowSubscriptionItemUseCase' 

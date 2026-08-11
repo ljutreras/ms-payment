@@ -1,0 +1,8 @@
+imports:
+  - { resource: ./shared/application.yaml }
+  - { resource: ./health/application.yaml }
+  - { resource: ./flow/user/application.yaml }
+  - { resource: ./flow/subscription/application.yaml }
+  - { resource: ./flow/subscription-item/application.yaml }
+  - { resource: ./flow/payment/application.yaml }
+  - { resource: ./mercadopago/user/application.yaml }
